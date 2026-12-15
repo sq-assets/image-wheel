@@ -77,7 +77,7 @@ function floaty(el,d){
   var S=stageFor(el,d,false),sec=S.sec,pin=S.pin,h=S.h,st=S.st,cards=[],open=null,busy=0,live=false,
       drift=d.motion!=='static',mode=d.mouse||'depth',click=d.click||'page',
       amp=+(d.drift||16),ss=num(d.scrollSpeed,.3),seed=d.seed?+d.seed:Math.floor(Math.random()*99999),
-      tx=0,ty=0,mx=0,my=0,touch=!matchMedia('(hover:hover)').matches,cols=1;
+      k=num(d.strength,1.8),tx=0,ty=0,mx=0,my=0,touch=!matchMedia('(hover:hover)').matches,cols=1;
   sec.classList.add('is-float');
   if(click==='off')pin.classList.add('no-click');
   sec.style.setProperty('--wheel-h',(d.height||100)+'vh');
@@ -90,13 +90,13 @@ function floaty(el,d){
     if(!st.isConnected)return;
     if(live&&!open){
       if(touch){tx=Math.sin(t/2600)*.45;ty=Math.cos(t/3400)*.35}
-      mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+      mx+=(tx-mx)*.08;my+=(ty-my)*.08;
       var top=sec.getBoundingClientRect().top,w=drift?amp:0;
-      if(mode==='rotate')pin.style.transform='perspective(1400px) rotateY('+(mx*16).toFixed(2)+'deg) rotateX('+(-my*12).toFixed(2)+'deg)';
+      if(mode==='rotate')pin.style.transform='perspective(1400px) rotateY('+(mx*16*k).toFixed(2)+'deg) rotateX('+(-my*12*k).toFixed(2)+'deg)';
       cards.forEach(function(c){
         var dx=Math.sin(t/1000*c.sp+c.ph)*w,dy=Math.cos(t/1000*c.sp*.8+c.ph)*w,z=0;
-        if(mode==='depth'){dx+=mx*160*(c.z-.45);dy+=my*110*(c.z-.45)}
-        else if(mode==='parallax'){dx-=mx*110*c.z;dy-=my*80*c.z}
+        if(mode==='depth'){dx+=mx*160*k*(c.z-.45);dy+=my*110*k*(c.z-.45)}
+        else if(mode==='parallax'){dx-=mx*110*k*c.z;dy-=my*80*k*c.z}
         else z=(c.z-.5)*500;
         dy+=top*(c.z-.6)*ss;
         c.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,'+z.toFixed(0)+'px) rotate('+c.rot+'deg)';

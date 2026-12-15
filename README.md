@@ -8,8 +8,8 @@ Images from a blog, in one of three layouts. Clicking an image opens it full pag
 
 ## Footer
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/image-wheel@v1.0.0/effect.css">
-<script src="https://cdn.jsdelivr.net/gh/sq-assets/image-wheel@v1.0.0/effect.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/image-wheel@v1.0.1/effect.css">
+<script src="https://cdn.jsdelivr.net/gh/sq-assets/image-wheel@v1.0.1/effect.js"></script>
 ```
 
 ## Floating gallery: Code Block (anywhere in the section, any size)
@@ -27,6 +27,7 @@ Images from a blog, in one of three layouts. Clicking an image opens it full pag
 | `data-size` / `data-size-mobile` | Average image width, % of screen width (15 / 36) |
 | `data-size-variety` | How much sizes vary, 0 = all the same, 1 = a lot (0.5; parallax 0.2) |
 | `data-max` / `data-max-mobile` | Number of images (22 / 12) |
+| `data-strength` | How strongly images react to the cursor (1.8; 1 = gentle, 3 = strong) |
 | `data-drift` | How far images wander, px (16) |
 | `data-scroll-speed` | Depth movement as you scroll past (0.3; 0 = none) |
 | `data-tilt` | Image angle in degrees (rotate 7, others 0) |
